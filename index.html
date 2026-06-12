@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#fdf2ee" />
+<title>A Letter For You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital@0;1&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<!-- ============================================================= -->
+<!--  1) EDIT YOUR MESSAGE  (blank line = new paragraph)           -->
+<!-- ============================================================= -->
+<script>
+  const LETTER = {
+    toName:   "",                 // her name — leave "" to hide the "To ___" line
+    fromName: "— Nee vaade",      // your sign-off (handwriting font)
+
+    message: `Nenu edhi neku matrame rasthunna. Modhati nenu cheppanu, kani ela eppudu evariki pampaledhu. Ela cheyyalo telidhu, knowledge kuda ledhu. Ela pampiyachu ani ardham kavatledhu. Mana iddari parichayam chinnadhi kadhu, marchipoye antha takkuva kalam vundaledhu. Pakkaki nettese antha dhuramga kuda lemu. Nenu edhi cheppali ani enni rojulu nunchi nenu netho matladali, netho vundali ani prayatnisthune vunnanu. Endhuko telidhu, nuvvu nannu dhuram pedatam naku nacchaledhu. Nijamga naku ardham kavatledhu. Nenu em chesthe malli natho matladthavu, natho vuntavu? Endhuku ante naku nuvvu dhuram avvatam asala ishtam ledhu. Nijamga emo adhi entha peddha godava ayina, entha worst situation vacchina, naku nuvvu thodu vundali anthe.
+
+Konni things gurinchi nenu cheppanu, adhi neku telusu. Seriously daniki nenu sarulu sorry cheppataniki try chesanu. Chesthunnanu, chesthune vunta. Kani nuvvu endhuku antha dhuram pedutunnavo telidhu. Nenu kopam lo chiraku padi vundachu, telisi kopadina things kuda vundachu. Nidra lo arichina things kuda vundachu. Adhi nenu cool ga deal cheyyakapovachu, kani neku adhi nacchakapovachu. Nenu eppudu “nuvvu vellipo, naku avasram ledhu” ani serious ga ananu. Because nuvvu naku kavali ra.
+
+Naku kopam ekkuva, istam kuda ekkuva. Kopam naku chala vidhalu ga try chesthunna. US nunchi India vacchinka chala marchukotaniki try chesthunna. Ekkado oka chota matram vastundhi, adhi nenu kavali ani. Kopadatem ledhu eppudu, because dani valla em use ledhu. Nenu nijamga kopam tesyatanki chala try chesthunna. Neku prema vundhi, istam vundhi, kopam kuda vundhi. Istam deniki ante nuvvu.
+
+Nenu chala great days spend chesanu netho. Ekkuva rojulu patha daya lo gurthulevu, kani US nunchi vacchina tarvata nuvvu valla naku peace vacchindhi. Na things anni marchipoyi, netho peace ga vunnanu. Situations change ayyayi, different ga ayyayi. Kani nenu kavalisna manishi nuvve.
+
+Nuvvu pakkana vunte chala safe ga, peacefull ga anipinchindhi. Seriously, ne presence valla nenu panic nunchi save ayyanu. Nenu chala thankful to you. Bond thone vacchindhi, prema thone vacchindhi. Nenu kopadindhi nijame, chiraku padindhi nijame, prema chupichindhi nijame.
+
+Nuvvu pakkana lekpothe nenu asala em lenu. Nenu safe ga anipinchindhi nuvvu valla. Friend, gf, wife, mother—evaraina pakkana vunte safe ga anipistundhi. Kani na situation lo nuvve vunte safe ga anipinchindhi.
+
+Nenu nijamga sorry chepputunna. Nenu manchiga vunta, disturb cheyyanu, premaga chuskunta. Kopadakunda vunta. Naku nuvvu kavali ra. Enni rojulu vuntavo telidhu, kani vunna anni rojulu nuvvu vundali.
+
+Hydrabad vacchanu interview kosam ani cheppanu, kani nijamga nuvvu kosam vacchanu. Salary 15k ani telusu, select avuthanu ani telusu, reject chestha ani telusu. Kani main reason nuvvu chudali ani. Intlo cheppanu interview kosam ani, kani nijamga nuvvu kosam vacchanu.
+
+Repati night vellipothanu, kani nuvvu call chesthe Sunday varaku vunta. Ninnu chusi vellipothanu. Nuvvu istam anukunte vunta. Every feeling worth it. Nenu telusu how much I missed you.`,
+
+    title:        "For you",
+    subtitle:     "a little something from my heart",
+    openLabel:    "open the letter",
+    finaleText:   "I love you"
+  };
+
+  /* ===========================================================
+     2) OPTIONAL EXTRAS — fill these in if you want them.
+        Leave "" or [] to keep them hidden.
+     =========================================================== */
+  const SETTINGS = {
+    sinceDate:   "",          // e.g. "2023-02-14"  -> shows "X days of loving you"
+    counterLabel:"days of loving you",
+    initials:    ""           // e.g. "M ♥ A"  -> shown in the signed footer
+  };
+
+  /* Drop image files in THIS folder, then put their names here. */
+  const PHOTOS = {
+    background: "",           // one faint photo behind everything   e.g. "bg.jpg"
+    locket:     "",           // small round photo beside the bouquet e.g. "us.jpg"
+    slideshow:  [],           // cross-fade at top of the letter      e.g. ["a.jpg","b.jpg"]
+    polaroids:  [],           // taped photos on the letter           e.g. ["c.jpg","d.jpg"]
+    finale:     ""            // photo revealed with "I love you"     e.g. "fav.jpg"
+  };
+</script>
+<!-- =====================  end of editable area  ===================== -->
+
+<style>
+  :root{
+    --bg1:#fdf4f0; --bg2:#f7e6e2; --bg3:#fbeee6;
+    --rose:#cf8a96; --rose-deep:#b06875; --rose-line:#dba9b1; --rose-soft:#f3d3d8;
+    --gold:#cbab73; --ink:#6e4f55; --ink-soft:#9b7b80; --paper:#fffdfa;
+    --serif:"EB Garamond",Georgia,serif;
+    --display:"Cormorant Garamond",Georgia,serif;
+    --script:"Great Vibes","Segoe Script",cursive;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ height:100%; }
+  body{
+    font-family:var(--serif); color:var(--ink); overflow:hidden; position:fixed; inset:0;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(80% 60% at 50% 18%, #ffffff, transparent 60%),
+      radial-gradient(120% 110% at 50% 100%, var(--bg2), var(--bg3) 45%, var(--bg1));
+    background-size:160% 160%, 180% 180%;
+    animation:breathe 20s ease-in-out infinite;
+  }
+  @keyframes breathe{ 0%,100%{ background-position:50% 0%,50% 100% } 50%{ background-position:50% 12%,50% 88% } }
+
+  .fx{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  #bgPhoto{ z-index:0; background-size:cover; background-position:center; opacity:0; }
+  #petals{ z-index:1; } #hearts{ z-index:8; }
+
+  .petal{ position:absolute; top:-12vh; will-change:transform;
+    width:var(--w); height:calc(var(--w)*1.28);
+    background:linear-gradient(150deg, var(--c1), var(--c2));
+    border-radius:100% 0 100% 0 / 100% 0 100% 0;
+    box-shadow:inset -2px -3px 5px rgba(176,104,117,.18);
+    opacity:var(--op,.7); filter:blur(var(--bl,0));
+    animation:fall var(--dur) linear infinite; }
+  @keyframes fall{
+    0%{ transform:translateY(-12vh) translateX(0) rotate(0); }
+    50%{ transform:translateY(52vh) translateX(var(--sway)) rotate(220deg); }
+    100%{ transform:translateY(118vh) translateX(calc(var(--sway)*-1)) rotate(520deg); } }
+
+  .fheart{ position:absolute; pointer-events:none; will-change:transform,opacity; animation:floatUp 1.3s ease-out forwards; }
+  @keyframes floatUp{ 0%{opacity:.9; transform:translateY(0) scale(.5)} 100%{opacity:0; transform:translateY(-80px) scale(1.2)} }
+
+  /* heart-shaped finale petals */
+  .heart-petal{ position:fixed; z-index:9; width:14px; height:18px;
+    background:linear-gradient(150deg,#f6cdd4,#e58f9d); border-radius:100% 0 100% 0 / 100% 0 100% 0;
+    opacity:0; transition:opacity 1s ease, transform 1s ease; transform:scale(0); }
+
+  /* ===== intro ===== */
+  #stage{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:3;
+    padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 18px);
+    transition:transform .9s ease, opacity .7s ease; transform-style:preserve-3d; perspective:1400px; }
+  .wrap{ position:relative; width:min(92vw,540px); text-align:center;
+    opacity:0; transform:translateY(14px); transition:opacity 1.1s ease, transform 1.1s ease; }
+  .wrap.in{ opacity:1; transform:none; }
+
+  .parallax{ position:relative; display:inline-block; transition:transform .25s ease-out; }
+  .bouquet-wrap{ position:relative; display:inline-block; transform-origin:50% 92%;
+    animation:sway 6.5s ease-in-out infinite; }
+  .bouquet-wrap::before{ content:""; position:absolute; left:50%; top:34%; width:140%; height:130%;
+    transform:translate(-50%,-50%); z-index:-1; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,150,175,.42), transparent 66%); filter:blur(6px);
+    animation:beatGlow 2.4s ease-in-out infinite; }
+  @keyframes beatGlow{ 0%,100%{ transform:translate(-50%,-50%) scale(1); opacity:.7 } 50%{ transform:translate(-50%,-50%) scale(1.12); opacity:1 } }
+  .bouquet{ display:block; overflow:visible; }
+  .top-bouquet{ width:clamp(160px,46vw,240px); margin:0 auto 4px;
+    filter:drop-shadow(0 10px 18px rgba(176,104,117,.28)); animation:bloomIn 1.5s cubic-bezier(.2,.9,.3,1.3) both; }
+  @keyframes bloomIn{ from{ opacity:0; transform:scale(.4) rotate(-8deg) translateY(26px) } to{ opacity:1; transform:none } }
+  @keyframes sway{ 0%,100%{ transform:rotate(-1.6deg) } 50%{ transform:rotate(1.6deg) } }
+
+  .float-rose{ position:absolute; width:30px; pointer-events:none; opacity:.9;
+    animation:orbit var(--od,9s) ease-in-out infinite; }
+  @keyframes orbit{ 0%,100%{ transform:translate(0,0) rotate(0) } 50%{ transform:translate(var(--ox,10px),var(--oy,-14px)) rotate(12deg) } }
+  .sparkle{ position:absolute; width:5px; height:5px; border-radius:50%; background:#fff7e6;
+    box-shadow:0 0 6px 2px rgba(255,228,170,.9); animation:twk 2.6s ease-in-out infinite; }
+  @keyframes twk{ 0%,100%{opacity:0; transform:scale(.4)} 50%{opacity:1; transform:scale(1)} }
+
+  .locket{ position:absolute; right:6%; bottom:8%; width:clamp(56px,16vw,80px); height:clamp(56px,16vw,80px);
+    border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 8px 20px rgba(176,104,117,.35);
+    transform:rotate(6deg); animation:bloomIn 1.6s ease .3s both; }
+
+  .title{ font-family:var(--display); font-weight:500; font-style:italic; letter-spacing:1px;
+    font-size:clamp(34px,10vw,58px); color:var(--rose-deep); margin-bottom:6px; }
+  .subtitle{ font-style:italic; font-size:clamp(13px,3.7vw,17px); color:var(--ink-soft);
+    letter-spacing:2.5px; text-transform:uppercase; }
+  .counter{ margin-top:14px; font-family:var(--display); font-style:italic; font-size:clamp(15px,4.2vw,20px);
+    color:var(--rose); }
+  .counter b{ font-weight:600; color:var(--rose-deep); font-size:1.15em; }
+
+  .btn{ margin-top:clamp(24px,5.5vh,42px); position:relative; overflow:hidden;
+    background:transparent; color:var(--rose-deep); cursor:pointer;
+    border:1.5px solid var(--rose); border-radius:50px;
+    font-family:var(--display); font-style:italic; font-weight:500; font-size:clamp(16px,4.4vw,20px); letter-spacing:1px;
+    padding:clamp(12px,3.4vw,16px) clamp(30px,8vw,46px);
+    transition:transform .15s, background .3s, color .3s, opacity .5s; }
+  .btn:hover{ background:var(--rose); color:#fff; }
+  .btn:active{ transform:scale(.95); }
+
+  /* page-turn out */
+  #stage.turn{ transform:rotateY(-105deg); transform-origin:left center; opacity:0; }
+
+  /* ===== reader ===== */
+  #reader{ position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center;
+    padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px);
+    opacity:0; pointer-events:none; transition:opacity .9s ease; perspective:1600px; }
+  #reader.show{ opacity:1; pointer-events:auto; }
+
+  .card{ position:relative; width:min(94vw,520px); max-height:90dvh; overflow:auto; border-radius:6px; color:var(--ink);
+    background:linear-gradient(180deg,#fffefb,var(--paper));
+    padding:clamp(40px,9vw,64px) clamp(26px,7vw,50px) clamp(30px,7vw,50px);
+    box-shadow:0 24px 60px rgba(176,104,117,.22), 0 2px 8px rgba(176,104,117,.1);
+    transform:rotateY(80deg); transform-origin:left center; opacity:0;
+    transition:transform 1s cubic-bezier(.2,.8,.3,1), opacity .6s ease;
+    -webkit-overflow-scrolling:touch; }
+  #reader.show .card{ transform:none; opacity:1; }
+  .card::before{ content:""; position:absolute; inset:8px; border:1px solid var(--rose-soft); border-radius:4px; pointer-events:none; }
+  /* rose-vine corners */
+  .vine{ position:absolute; width:46px; height:46px; z-index:2; opacity:.95; }
+  .vine.tl{ top:6px; left:6px; } .vine.tr{ top:6px; right:6px; transform:scaleX(-1); }
+  .vine.bl{ bottom:6px; left:6px; transform:scaleY(-1); } .vine.br{ bottom:6px; right:6px; transform:scale(-1,-1); }
+
+  .progress{ position:sticky; top:0; height:2px; width:0%; z-index:5; border-radius:2px;
+    background:linear-gradient(90deg,var(--gold),var(--rose)); transition:width .1s linear; margin:-18px 0 10px; }
+
+  .slideshow{ position:relative; width:100%; aspect-ratio:3/2; border-radius:6px; overflow:hidden;
+    margin:0 0 20px; box-shadow:0 8px 20px rgba(176,104,117,.22); display:none; }
+  .slideshow img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease; }
+  .slideshow img.on{ opacity:1; }
+
+  .card-bouquet{ width:clamp(96px,28vw,140px); margin:2px auto 2px; display:block;
+    filter:drop-shadow(0 6px 12px rgba(176,104,117,.22));
+    animation:growUp 1.3s cubic-bezier(.2,.8,.3,1.2) both; transform-origin:50% 100%; }
+  @keyframes growUp{ from{ opacity:0; transform:scaleY(.2) translateY(20px) } to{ opacity:1; transform:none } }
+  .to{ font-family:var(--display); font-style:italic; font-weight:600; font-size:clamp(22px,6.2vw,32px);
+    color:var(--rose-deep); text-align:center; margin-bottom:6px; }
+  .rule{ display:flex; align-items:center; justify-content:center; gap:10px; margin:6px auto 24px; color:var(--rose-line); }
+  .rule::before,.rule::after{ content:""; height:1px; width:54px; background:linear-gradient(90deg,transparent,var(--rose-line),transparent); }
+
+  .msg{ font-size:clamp(15.5px,4.5vw,19px); line-height:1.95; color:var(--ink); text-align:left; }
+  .para{ margin:0 0 1.05em; transition:opacity .9s ease, transform .9s ease; }
+  .para.hid{ opacity:0; transform:translateY(18px); }
+  .para:first-of-type::first-letter{ font-family:var(--display); font-weight:600; float:left; line-height:.78;
+    font-size:clamp(46px,14vw,68px); padding:6px 10px 0 0; color:var(--rose-deep); }
+  .tw-rest{ opacity:0; transition:opacity 1s ease .2s; } .tw-rest.show{ opacity:1; }
+  .caret{ display:inline-block; width:1px; margin-left:1px; background:var(--rose); animation:blink .8s steps(1) infinite; }
+  @keyframes blink{ 50%{opacity:0} }
+
+  .polaroids{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:24px 0 6px; }
+  .polaroid{ background:#fff; padding:8px 8px 26px; border-radius:3px; box-shadow:0 8px 20px rgba(176,104,117,.28);
+    transform:rotate(var(--rot,-3deg)); position:relative; width:clamp(120px,40vw,160px); }
+  .polaroid img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:2px; display:block; }
+  .polaroid::before{ content:""; position:absolute; top:-10px; left:50%; transform:translateX(-50%) rotate(3deg);
+    width:54px; height:20px; background:rgba(214,170,180,.45); border-radius:2px; }
+
+  .from{ margin-top:26px; text-align:right; font-family:var(--script); font-size:clamp(28px,8.5vw,42px);
+    color:var(--rose-deep); line-height:1; }
+  .footer-sign{ margin-top:18px; text-align:center; color:var(--rose); font-family:var(--display); font-style:italic;
+    font-size:clamp(15px,4vw,18px); letter-spacing:1px; }
+  .footer-sign .hb{ display:inline-block; color:var(--rose-deep); animation:beatGlow 2s ease-in-out infinite; }
+
+  .react-wrap{ margin-top:20px; text-align:center; opacity:0; transition:opacity .8s ease; }
+  .react-wrap.show{ opacity:1; }
+  .react{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .react button{ background:#fff; border:1px solid var(--rose-soft); border-radius:50px;
+    width:clamp(48px,13vw,58px); height:clamp(48px,13vw,58px); font-size:clamp(21px,5.6vw,26px); cursor:pointer;
+    box-shadow:0 4px 12px rgba(176,104,117,.14); transition:transform .15s, background .2s;
+    display:flex; align-items:center; justify-content:center; }
+  .react button:active{ transform:scale(.82); background:var(--bg2); }
+
+  .burst{ position:fixed; z-index:9; font-size:26px; pointer-events:none; animation:rise-burst 1.3s ease-out forwards; }
+  @keyframes rise-burst{ 0%{opacity:1; transform:translateY(0) scale(.5)} 100%{opacity:0; transform:translateY(-130px) scale(1.4)} }
+
+  /* finale */
+  #finale{ position:absolute; inset:0; z-index:7; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:18px; opacity:0; pointer-events:none; transition:opacity 1.1s ease; }
+  #finale.show{ opacity:1; }
+  .finale-text{ font-family:var(--script); font-size:clamp(48px,16vw,104px); color:var(--rose-deep);
+    text-shadow:0 6px 26px rgba(207,138,150,.4); transform:scale(.7);
+    transition:transform 1.2s cubic-bezier(.2,.8,.3,1.4); }
+  #finale.show .finale-text{ transform:scale(1); }
+  .finale-photo{ width:clamp(140px,52vw,240px); border-radius:8px; border:6px solid #fff;
+    box-shadow:0 14px 34px rgba(176,104,117,.4); transform:scale(.8) rotate(-3deg); opacity:0;
+    transition:opacity 1s ease .4s, transform 1s ease .4s; display:none; }
+  #finale.show .finale-photo{ opacity:1; transform:rotate(-3deg); }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration:.001s !important; } }
+</style>
+</head>
+<body>
+  <div class="fx" id="bgPhoto"></div>
+  <div class="fx" id="petals"></div>
+  <div class="fx" id="hearts"></div>
+
+  <!-- reusable rose pieces -->
+  <svg style="display:none" aria-hidden="true">
+    <defs>
+      <linearGradient id="roseGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffc6d4"/><stop offset="1" stop-color="#e07a96"/>
+      </linearGradient>
+      <linearGradient id="leafGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9cc07f"/><stop offset="1" stop-color="#6f9a5e"/>
+      </linearGradient>
+      <linearGradient id="ribGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f3d39a"/><stop offset="1" stop-color="#cbab73"/>
+      </linearGradient>
+    </defs>
+    <symbol id="bloom" viewBox="-32 -32 64 64">
+      <path d="M0,-26 C15,-26 27,-16 27,-1 C27,13 16,25 0,25 C-16,25 -27,13 -27,-1 C-27,-16 -15,-26 0,-26 Z" fill="url(#roseGrad)"/>
+      <path d="M-18,-8 C-10,-20 8,-22 18,-12" fill="none" stroke="#c76b86" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      <path d="M0,-12 C10,-12 13,-1 4,4 C-6,9 -14,-2 -8,-11 C-2,-20 12,-16 14,-4 C16,9 2,18 -9,13" fill="none" stroke="#b8567a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M0,-12 C5,-12 7,-6 3,-3" fill="none" stroke="#b8567a" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="vine" viewBox="0 0 60 60">
+      <path d="M4,56 C4,40 10,24 26,16" fill="none" stroke="url(#leafGrad)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M10,40 C2,38 -2,44 0,50 C8,50 12,46 11,41 Z" fill="url(#leafGrad)"/>
+      <path d="M16,28 C8,26 4,32 6,38 C14,38 18,34 17,29 Z" fill="url(#leafGrad)"/>
+      <use href="#bloom" transform="translate(30,12) scale(0.46)"/>
+    </symbol>
+  </svg>
+
+  <div id="stage">
+    <div class="wrap" id="intro">
+      <div class="parallax" id="px">
+        <div class="bouquet-wrap">
+          <svg class="bouquet top-bouquet" viewBox="0 0 220 250" aria-hidden="true">
+            <g fill="none" stroke="url(#leafGrad)" stroke-width="3.4" stroke-linecap="round">
+              <path d="M110,120 C106,160 100,200 92,240"/>
+              <path d="M110,120 C112,162 118,200 128,240"/>
+              <path d="M110,120 C110,165 110,205 110,242"/>
+            </g>
+            <g fill="url(#leafGrad)">
+              <path d="M98,200 C78,196 64,202 60,214 C80,220 94,212 99,201 Z"/>
+              <path d="M122,196 C142,191 156,198 160,210 C140,216 126,208 121,197 Z"/>
+            </g>
+            <!-- baby's breath dots -->
+            <g fill="#ffffff" opacity=".85">
+              <circle cx="58" cy="60" r="3"/><circle cx="166" cy="64" r="3"/><circle cx="48" cy="96" r="2.6"/>
+              <circle cx="176" cy="100" r="2.6"/><circle cx="86" cy="40" r="2.4"/><circle cx="140" cy="40" r="2.4"/>
+            </g>
+            <g>
+              <path d="M110,150 C94,138 78,141 81,155 C84,167 102,162 110,152 Z" fill="url(#ribGrad)"/>
+              <path d="M110,150 C126,138 142,141 139,155 C136,167 118,162 110,152 Z" fill="url(#ribGrad)"/>
+              <path d="M104,156 C96,176 90,190 84,204" stroke="url(#ribGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M116,156 C124,176 130,190 136,204" stroke="url(#ribGrad)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <circle cx="110" cy="151" r="6" fill="#be9a63"/>
+            </g>
+            <use href="#bloom" transform="translate(110,52) scale(1.3)"/>
+            <use href="#bloom" transform="translate(66,82) scale(1.0)"/>
+            <use href="#bloom" transform="translate(154,84) scale(1.0)"/>
+            <use href="#bloom" transform="translate(88,116) scale(0.78)"/>
+            <use href="#bloom" transform="translate(134,118) scale(0.78)"/>
+          </svg>
+        </div>
+        <img class="locket" id="locket" alt="" style="display:none">
+      </div>
+      <div class="title" id="title"></div>
+      <div class="subtitle" id="subtitle"></div>
+      <div class="counter" id="counter" style="display:none"></div>
+      <button class="btn" id="openBtn"></button>
+    </div>
+  </div>
+
+  <div id="reader">
+    <div class="card" id="card">
+      <div class="progress" id="progress"></div>
+      <svg class="vine tl" viewBox="0 0 60 60" aria-hidden="true"><use href="#vine"/></svg>
+      <svg class="vine tr" viewBox="0 0 60 60" aria-hidden="true"><use href="#vine"/></svg>
+      <svg class="vine bl" viewBox="0 0 60 60" aria-hidden="true"><use href="#vine"/></svg>
+      <svg class="vine br" viewBox="0 0 60 60" aria-hidden="true"><use href="#vine"/></svg>
+
+      <div class="slideshow" id="slideshow"></div>
+      <svg class="bouquet card-bouquet" viewBox="0 0 160 60" aria-hidden="true">
+        <use href="#bloom" transform="translate(80,30) scale(0.85)"/>
+        <use href="#bloom" transform="translate(46,34) scale(0.6)"/>
+        <use href="#bloom" transform="translate(114,34) scale(0.6)"/>
+      </svg>
+      <div class="to" id="rTo"></div>
+      <div class="rule"></div>
+      <div class="msg" id="rMsg"></div>
+      <div class="polaroids" id="polaroids"></div>
+      <div class="from" id="rFrom"></div>
+      <div class="footer-sign" id="footerSign" style="display:none"></div>
+      <div class="react-wrap" id="reactWrap">
+        <div class="react" id="react">
+          <button data-e="❤️">❤️</button>
+          <button data-e="😘">😘</button>
+          <button data-e="🌹">🌹</button>
+          <button data-e="🥹">🥹</button>
+          <button data-e="🤗">🤗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="finale">
+    <div class="finale-text" id="finaleText"></div>
+    <img class="finale-photo" id="finalePhoto" alt="">
+  </div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const rnd = (a,b) => a + Math.random()*(b-a);
+  const PETAL_COLORS = [['#f6cdd4','#ec9fac'],['#fbdce0','#f0b3bd'],['#f2c0c9','#e58f9d'],['#fce2e6','#eeb8c1']];
+
+  // ---- inject text ----
+  $('title').textContent = LETTER.title;
+  $('subtitle').textContent = LETTER.subtitle;
+  $('openBtn').textContent = LETTER.openLabel;
+  $('finaleText').textContent = LETTER.finaleText;
+  const rTo = $('rTo');
+  if(LETTER.toName && LETTER.toName.trim()) rTo.textContent = "To " + LETTER.toName; else rTo.style.display='none';
+  $('rFrom').textContent = LETTER.fromName;
+
+  // ---- days-together counter ----
+  if(SETTINGS.sinceDate){
+    const start=new Date(SETTINGS.sinceDate), now=new Date();
+    const days=Math.max(0, Math.floor((now-start)/86400000));
+    if(!isNaN(days)){ $('counter').innerHTML = '<b>'+days+'</b> ' + SETTINGS.counterLabel; $('counter').style.display='block'; }
+  }
+  // ---- signed footer ----
+  if(SETTINGS.initials){ $('footerSign').innerHTML = SETTINGS.initials.replace(/♥|❤/g,'<span class="hb">❤</span>'); $('footerSign').style.display='block'; }
+
+  // ---- photos (graceful if missing) ----
+  function setImg(el, src, onfail){ el.onerror=()=>{ if(onfail) onfail(); }; el.onload=()=>{ if(el.dataset.show!=='no') el.style.display=''; el.style.opacity='1'; }; el.src=src; }
+  if(PHOTOS.background){ const b=$('bgPhoto'); const i=new Image();
+    i.onload=()=>{ b.style.backgroundImage='url("'+PHOTOS.background+'")'; b.style.opacity='0.14'; }; i.src=PHOTOS.background; }
+  if(PHOTOS.locket){ const l=$('locket'); l.style.display='none'; setImg(l, PHOTOS.locket); }
+  if(PHOTOS.finale){ const f=$('finalePhoto'); f.style.display='none'; const i=new Image();
+    i.onload=()=>{ f.src=PHOTOS.finale; f.style.display='block'; }; i.src=PHOTOS.finale; }
+
+  // slideshow
+  let slideTimer=null;
+  if(PHOTOS.slideshow && PHOTOS.slideshow.length){
+    const ss=$('slideshow'); let valid=[];
+    PHOTOS.slideshow.forEach(src=>{ const img=document.createElement('img');
+      img.onload=()=>{ valid.push(img); if(valid.length===1){ ss.style.display='block'; img.classList.add('on'); startSlides(ss); } };
+      img.src=src; ss.appendChild(img); });
+  }
+  function startSlides(ss){ const imgs=[...ss.querySelectorAll('img')].filter(i=>i.complete&&i.naturalWidth); let ix=0;
+    if(imgs.length<2) return; slideTimer=setInterval(()=>{ imgs[ix].classList.remove('on'); ix=(ix+1)%imgs.length; imgs[ix].classList.add('on'); }, 3200); }
+
+  // polaroids
+  if(PHOTOS.polaroids && PHOTOS.polaroids.length){
+    const wrap=$('polaroids');
+    PHOTOS.polaroids.forEach((src,i)=>{ const img=new Image();
+      img.onload=()=>{ const d=document.createElement('div'); d.className='polaroid';
+        d.style.setProperty('--rot',(i%2?3:-3)+'deg'); const im=document.createElement('img'); im.src=src; d.appendChild(im); wrap.appendChild(d); };
+      img.src=src; });
+  }
+
+  // ---- soft petals ----
+  const petalLayer=$('petals');
+  function makePetal(){
+    const p=document.createElement('span'); p.className='petal';
+    const depth=Math.random(); const c=PETAL_COLORS[Math.floor(Math.random()*PETAL_COLORS.length)];
+    const w=rnd(9,24)*(0.7+depth);
+    p.style.setProperty('--w', w+'px'); p.style.setProperty('--c1', c[0]); p.style.setProperty('--c2', c[1]);
+    p.style.setProperty('--sway', rnd(-16,16)+'vw'); p.style.setProperty('--dur', rnd(11,19)*(1.3-depth)+'s');
+    p.style.setProperty('--op', (0.4+depth*0.4).toFixed(2)); p.style.setProperty('--bl', depth<0.3?'1.4px':'0px');
+    p.style.left=rnd(0,100)+'vw'; p.style.animationDelay=(-rnd(0,16))+'s';
+    petalLayer.appendChild(p);
+  }
+  for(let i=0;i<18;i++) makePetal();
+
+  // ---- floating roses + sparkles around bouquet ----
+  const px=$('px');
+  function floatRose(x,y,s,d){ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','-32 -32 64 64'); svg.classList.add('float-rose');
+    svg.style.left=x; svg.style.top=y; svg.style.width=s+'px'; svg.style.setProperty('--od',d+'s');
+    svg.style.setProperty('--ox',rnd(-14,14)+'px'); svg.style.setProperty('--oy',rnd(-18,-6)+'px');
+    svg.style.animationDelay=(-rnd(0,d))+'s';
+    const u=document.createElementNS('http://www.w3.org/2000/svg','use'); u.setAttribute('href','#bloom'); svg.appendChild(u);
+    px.appendChild(svg); }
+  floatRose('-6%','12%',26,8); floatRose('92%','6%',22,10); floatRose('-2%','62%',20,9);
+  floatRose('96%','58%',24,11); floatRose('14%','-6%',18,7);
+  for(let i=0;i<10;i++){ const s=document.createElement('span'); s.className='sparkle';
+    s.style.left=rnd(-6,100)+'%'; s.style.top=rnd(-6,100)+'%'; s.style.animationDelay=rnd(0,2.6)+'s'; px.appendChild(s); }
+
+  // ---- tap hearts ----
+  const heartLayer=$('hearts'); const HEARTS=['❤','💕','🌸','🌷'];
+  function popHeart(x,y){ const e=document.createElement('span'); e.className='fheart';
+    e.textContent=HEARTS[Math.floor(Math.random()*HEARTS.length)]; e.style.left=x+'px'; e.style.top=y+'px';
+    e.style.fontSize=rnd(14,24)+'px'; heartLayer.appendChild(e); setTimeout(()=>e.remove(),1300); }
+  window.addEventListener('pointerdown', e=>{ if(e.target.closest('button')) return;
+    for(let i=0;i<4;i++) setTimeout(()=>popHeart(e.clientX-10+rnd(-16,16), e.clientY-10), i*70); });
+
+  // ---- parallax (mouse + device tilt) ----
+  function applyParallax(nx,ny){ px.style.transform='translate('+(nx*14)+'px,'+(ny*10)+'px)';
+    petalLayer.style.transform='translate('+(nx*8)+'px,'+(ny*6)+'px)'; }
+  window.addEventListener('pointermove', e=>{ if(opened) return;
+    applyParallax((e.clientX/innerWidth-0.5)*2, (e.clientY/innerHeight-0.5)*2); }, {passive:true});
+  window.addEventListener('deviceorientation', e=>{ if(opened||e.gamma==null) return;
+    applyParallax(Math.max(-1,Math.min(1,e.gamma/30)), Math.max(-1,Math.min(1,(e.beta-45)/30))); }, true);
+
+  // ---- intro in ----
+  setTimeout(()=>$('intro').classList.add('in'), 250);
+
+  // ---- open: page-turn -> letter ----
+  const openBtn=$('openBtn'), reader=$('reader');
+  let opened=false;
+  openBtn.addEventListener('click', ()=>{
+    if(opened) return; opened=true;
+    $('stage').classList.add('turn');
+    setTimeout(()=>{ $('stage').style.display='none'; reader.classList.add('show'); setTimeout(revealMessage,300); }, 850);
+  });
+
+  // ---- message: typewriter first sentence, scroll-reveal the rest ----
+  function revealMessage(){
+    const target=$('rMsg'); target.innerHTML='';
+    const paras=LETTER.message.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+
+    const io=new IntersectionObserver(entries=>{ entries.forEach(en=>{ if(en.isIntersecting){
+      en.target.classList.remove('hid'); io.unobserve(en.target);
+      if(en.target.dataset.last==='1') finishReading();
+    }}); }, {root:$('card'), threshold:0.15});
+
+    paras.forEach((txt,idx)=>{
+      const p=document.createElement('p'); p.className='para';
+      if(idx===paras.length-1) p.dataset.last='1';
+      if(idx===0){ // typewriter first sentence then fade remainder
+        const m=txt.match(/^[\s\S]*?[.!?](\s|$)/); const head=m?m[0]:txt.slice(0,70); const rest=txt.slice(head.length);
+        const tw=document.createElement('span'); const caret=document.createElement('span'); caret.className='caret'; caret.textContent=' ';
+        const re=document.createElement('span'); re.className='tw-rest'; re.textContent=rest;
+        p.appendChild(tw); p.appendChild(caret); p.appendChild(re); target.appendChild(p);
+        let i=0; (function tick(){ if(i<head.length){ tw.insertBefore(document.createTextNode(head[i++]),null); setTimeout(tick,32); }
+          else { caret.remove(); re.classList.add('show'); } })();
+      } else {
+        p.textContent=txt; p.classList.add('hid'); target.appendChild(p); io.observe(p);
+      }
+    });
+    if(paras.length===1) finishReading();
+  }
+
+  let finished=false;
+  function finishReading(){ if(finished) return; finished=true;
+    setTimeout(()=>$('reactWrap').classList.add('show'), 600);
+  }
+
+  // ---- finale: petals form a heart + photo ----
+  function playFinale(){
+    $('finale').classList.add('show');
+    const cx=innerWidth/2, cy=innerHeight*0.40, sc=Math.min(innerWidth,innerHeight)*0.026;
+    for(let i=0;i<28;i++){ const t=Math.PI - (i/28)*Math.PI*2;
+      const hx=16*Math.pow(Math.sin(t),3);
+      const hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+      const e=document.createElement('span'); e.className='heart-petal';
+      e.style.left=(cx-7)+'px'; e.style.top=(cy-9)+'px'; document.body.appendChild(e);
+      const tx=hx*sc, ty=-hy*sc;
+      setTimeout(()=>{ e.style.opacity='1'; e.style.transform='translate('+tx+'px,'+ty+'px) scale(1) rotate('+rnd(-30,30)+'deg)'; }, i*22);
+      setTimeout(()=>{ e.style.opacity='0'; }, 2600+i*8);
+      setTimeout(()=>e.remove(), 3800);
+    }
+    for(let i=0;i<16;i++) setTimeout(makePetal, i*50);
+    setTimeout(()=>$('finale').classList.remove('show'), 4200);
+  }
+
+  // ---- reading progress ----
+  const card=$('card'), progress=$('progress');
+  card.addEventListener('scroll', ()=>{ const m=card.scrollHeight-card.clientHeight;
+    progress.style.width=(m>0?(card.scrollTop/m*100):0)+'%'; });
+
+  // ---- reactions ----
+  $('react').addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return;
+    const emoji=b.dataset.e; const r=b.getBoundingClientRect();
+    for(let k=0;k<6;k++){ const s=document.createElement('div'); s.className='burst'; s.textContent=emoji;
+      s.style.left=(r.left+r.width/2-13+rnd(-22,22))+'px'; s.style.top=(r.top-12)+'px';
+      s.style.animationDelay=(Math.random()*.22)+'s'; document.body.appendChild(s); setTimeout(()=>s.remove(),1400); } });
+</script>
+</body>
+</html>
